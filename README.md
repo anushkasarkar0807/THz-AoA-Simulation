@@ -1,44 +1,74 @@
-  # THz-AoA-Simulation
-This project implements a graphical user interface (GUI) and algorithmic framework for simulating angle-of-arrival (AoA) and angle-of-departure (AoD) estimation in Terahertz (THz) communication systems. It utilizes a two-step beamforming scan approach for precise directional detection of wireless signals using antenna arrays.
-1. Algorithm Module: aoa_estimation.py:
- Implements signal modeling and detection based on array steering vectors.
- Supports molecular absorption attenuation modeling relevant at THz frequencies.
- Implements the two-step AoA/AoD estimation algorithm:
+ # Terahertz (THz) Two-Step AoA Estimation Simulator
 
-  Step 1: Coarse Sector Scanning at a low frequency to identify promising sectors.
+This project provides a simulation framework and graphical user interfaces to study Angle of Arrival (AoA) and Angle of Departure (AoD) estimation techniques for Terahertz (THz) wireless communication systems. It features a two-step beam scanning algorithm designed for high-frequency directional signal detection.
+
+## Key Features
+
+### 1. Algorithm Module: `aoa_estimation.py`
+
+- Simulates signal modeling and detection using array steering vectors.
+- Models molecular absorption attenuation relevant for THz frequencies.
+- Implements a **two-step AoA/AoD estimation**:
+  - **Step 1:** Coarse sector scanning at a lower frequency to identify promising sectors.
+  - **Step 2:** Fine beam scanning at a higher frequency within detected sectors for accurate direction estimation.
+- Accounts for antenna parameters, frequency bands, molecular absorption, and room environment effects.
+- Outputs detected angle pairs (AoD, AoA) in degrees.
+
+### 2. Antenna Array Model: `array_model.py`
+
+- Generates 3D Uniform Planar Array (UPA) element coordinates on the x-y plane.
+- Computes steering vectors for three-dimensional angles (elevation and azimuth).
+- Supports realistic antenna array geometry modeling for beamforming.
+
+### 3. GUI Modules
+
+- **PyQt5 GUI (`thz_aoa_gui.py`):**
+  - Provides a rich input form for simulation parameters like antenna elements, spacing, room size, molecular absorption, frequencies, and scanning parameters.
+  - Integrates matplotlib plots for detected beam visualization.
+  - Visualizes antenna array geometry using `pyroomacoustics`.
   
-  Step 2: Fine Beam Scanning within confirmed coarse sectors at a higher frequency for precise direction estimation.
+- **Tkinter GUI (`main_gui.py`):**
+  - Offers a simpler, lightweight interface for quick simulation runs.
+  - Embeds matplotlib plots for AoD/AoA estimation results.
 
- Simulation accounts for antenna element spacing, number of elements, frequency bands, and room environment.
- Outputs detected angle pairs as tuples of (AoD, AoA) in degrees for visualization or further analysis.
+### 4. Visualization: `visualization.py`
 
-2. Antenna Array Model: array_model.py:
-   
- Provides utilities for generating antenna element positions in 3D Uniform Planar Array (UPA) configurations.
- Computes steering vectors for arbitrary elevation and azimuth angles to simulate array responses to directional signals.
- Supports realistic 3D geometric modeling of antenna arrays necessary for beamforming and direction estimation.
+- Contains plotting utilities for:
+  - Detected AoD/AoA beam pairs scatter plots.
+  - Display of antenna array element positions.
+- Uses matplotlib for clear, interactive visual outputs.
 
-3. GUI Modules: 
-  thz_aoa_gui.py (PyQt5-based):
+### 5. Simulation Environment Integration
 
-  Rich GUI interface with input fields for parameters like antenna elements, spacing, room size, absorption coefficients, frequencies, and scanning parameters.
-  Visualization of detected beams using matplotlib embedded in the GUI.
-  Includes antenna array geometry visualization using pyroomacoustics, enhancing user insight into the spatial setup.
-   main_gui.py (Tkinter-based):
-  A simpler GUI alternative using Tkinter for quick parameter input and simulation execution.
-  Embeds matplotlib plots for displaying AoD/AoA estimation results directly within the window.
+- Utilizes `pyroomacoustics` for modeling room dimensions and antenna/microphone array placements.
+- Simulates signal propagation and detection considering spatial and environmental parameters relevant for THz wireless systems.
 
-4. Visualization: visualization.py:
-   
-  Contains plotting functions for:
-  Scatter plotting detected AoD/AoA beam pairs.
-  Plotting the geometry of antenna arrays with element positions.
-  Utilizes matplotlib for interactive and clear visual representations.
+## Installation and Setup
 
-5. Simulation Environment Integration:
-   
-Uses pyroomacoustics to model the physical environment including room dimensions and microphone/antenna array placements.
-Simulates signal propagation and reception considering spatial parameters relevant to THz communication setups.
+- Requires Python 3.x with packages: `numpy`, `matplotlib`, `pyroomacoustics`, `PyQt5` (for PyQt GUI), and optionally `tkinter` (usually included with Python).
+- Install dependencies via pip:
+
+pip install numpy matplotlib pyroomacoustics PyQt5
+## Usage
+### Run PyQt5 GUI
+
+
+python thz_aoa_gui.py
+### Run Tkinter GUI
+
+python main_gui.py
+
+## License
+
+This project is open source and free to use under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## Author
+
+Anushka Sarkar  
+Email: anushkasarkar0807@gmail.com  
+GitHub: [github.com/anushkasarkar0807](https://github.com/anushkasarkar0807)
+
+
 
 
  
